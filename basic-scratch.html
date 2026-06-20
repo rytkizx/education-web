@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web for Education - Basic Scratch</title>
+    <!-- link bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- custom stylesheet -->
+    <link rel="stylesheet" href="stylesheet.css">
+    <!-- icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+
+    <!-- script js -->
+    <script>
+        window.addEventListener("load", () => {
+            const loader = document.querySelector(".loader");
+            if (loader) {
+                loader.classList.add("loader--hidden");
+                loader.addEventListener("transitionend", () => {
+                    loader.remove();
+                }, { once: true });
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <!-- loading loader -->
+    <div class="loader"></div>
+
+    <!-- awal nav -->
+    <nav class="navbar shadow-sm navbar-expand-lg fixed-top">
+        <div class="container-fluid px-2">
+            <a class="navbar-brand ms-2 ms-md-3" href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" class="bi bi-house-fill"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z" />
+                    <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6Z" />
+                </svg>
+            </a>
+            <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto gap-2 pe-2 pe-md-3 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="basic-scratch.html">
+                            Basic Scratch
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://scratch.mit.edu" target="_blank">
+                            Scratch
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Quiz
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://kahoot.it/solo/?quizId=ba9a0a34-03f0-4df1-a1b9-73d56df6748f" target="_blank">Quiz 1</a></li>
+                            <li><a class="dropdown-item" href="https://kahoot.it/solo/?quizId=714a203e-d87f-4e3b-9f1b-5200b5b7644c" target="_blank">Quiz 2</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="https://html-code.notion.site/html-code/the-dashboard-d942aa69af0b4449ad72ffde3d726862"
+                            target="_blank">
+                            Basic Website
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <div class="lang-switch-wrapper notranslate">
+                            <button class="lang-btn active" data-lang="id" onclick="changeLanguage('id')">ID</button>
+                            <span class="lang-divider">|</span>
+                            <button class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- akhir nav -->
+
+    <!-- header section -->
+    <section class="header-section text-center">
+        <div class="header-content w-100">
+            <!-- Centered Header Logos -->
+
+
+            <div class="container mt-4">
+                <div class="scratch-banner-logo anim-float-2 mb-3 d-inline-block">
+                    <div class="scratch-logo-bg">
+                        <img src="img/sprite.png" alt="Scratch Cat">
+                    </div>
+                </div>
+                <h1 class="display-3 fw-bold scratch-title">Scratch Blocks</h1>
+                <p class="fs-5 text-muted max-width-600 mx-auto">Yuk, pelajari berbagai macam blok visual di Scratch
+                    untuk membuat game dan animasimu sendiri!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="py-5" style="background: white;">
+        <div class="container">
+            <h3 class="section-title">Kategori Blok Scratch</h3>
+
+            <div class="row g-4 mt-2">
+                <!-- Card 1: Motion -->
+                <div class="col-lg-4 col-md-6 anim-float-1">
+                    <div class="scratch-card card-motion">
+                        <div class="scratch-card-header">
+                            <img src="img-block/motion.svg" alt="Motion Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Motion (Gerakan)</h4>
+                            <p>Blok untuk mengendalikan pergerakan dan posisi karakter (sprite) di panggung, seperti
+                                melangkah, berputar, atau meluncur!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Looks -->
+                <div class="col-lg-4 col-md-6 anim-float-2">
+                    <div class="scratch-card card-looks">
+                        <div class="scratch-card-header">
+                            <img src="img-block/looks.svg" alt="Looks Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Looks (Tampilan)</h4>
+                            <p>Blok untuk mengubah tampilan karakter, mengganti kostum, latar belakang panggung,
+                                menampilkan teks ucapan, atau efek visual!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sound -->
+                <div class="col-lg-4 col-md-6 anim-float-3">
+                    <div class="scratch-card card-sound">
+                        <div class="scratch-card-header">
+                            <img src="img-block/sound.svg" alt="Sound Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Sound (Suara)</h4>
+                            <p>Blok untuk memainkan suara musik, efek suara lucu, atau mengatur nada suara pada karakter
+                                Scratch-mu!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Events -->
+                <div class="col-lg-4 col-md-6 anim-float-3">
+                    <div class="scratch-card card-events">
+                        <div class="scratch-card-header">
+                            <img src="img-block/event.svg" alt="Events Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Events (Kejadian)</h4>
+                            <p>Blok pemicu yang menentukan kapan kode dijalankan, seperti saat bendera hijau diklik,
+                                tombol ditekan, atau pesan diterima!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Control -->
+                <div class="col-lg-4 col-md-6 anim-float-1">
+                    <div class="scratch-card card-control">
+                        <div class="scratch-card-header">
+                            <img src="img-block/control.svg" alt="Control Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Control (Kontrol)</h4>
+                            <p>Blok untuk mengatur alur kode, seperti pengulangan (loop), jeda waktu (wait), dan
+                                percabangan keputusan (if-then)!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Sensing -->
+                <div class="col-lg-4 col-md-6 anim-float-2">
+                    <div class="scratch-card card-sensing">
+                        <div class="scratch-card-header">
+                            <img src="img-block/sensing.svg" alt="Sensing Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Sensing (Sensor)</h4>
+                            <p>Blok sensor untuk mendeteksi interaksi, seperti saat karakter menyentuh warna lain,
+                                menanyakan nama, atau mengikuti kursor mouse!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: Operators -->
+                <div class="col-lg-4 col-md-6 anim-float-2">
+                    <div class="scratch-card card-operators">
+                        <div class="scratch-card-header">
+                            <img src="img-block/operators.svg" alt="Operators Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Operators (Operator)</h4>
+                            <p>Blok matematika dan logika untuk melakukan perhitungan tambah-kurang, memilih angka acak,
+                                atau membandingkan kondisi!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8: Variables -->
+                <div class="col-lg-4 col-md-6 anim-float-3">
+                    <div class="scratch-card card-variables">
+                        <div class="scratch-card-header">
+                            <img src="img-block/variable.svg" alt="Variables Block">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>Variables (Variabel)</h4>
+                            <p>Blok wadah informasi untuk menyimpan data proyekmu, seperti menghitung skor game, nyawa
+                                karakter, atau catatan waktu!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9: My Blocks -->
+                <div class="col-lg-4 col-md-6 anim-float-1">
+                    <div class="scratch-card card-myblocks">
+                        <div class="scratch-card-header">
+                            <img src="img-block/my block.svg" alt="My Blocks">
+                        </div>
+                        <div class="scratch-card-body">
+                            <h4>My Blocks (Balok Saya)</h4>
+                            <p>Fitur keren untuk membuat dan mendefinisikan blok kode kustom buatanmu sendiri agar
+                                kodenya lebih rapi dan efisien!</p>
+                            <a href="https://drive.google.com/drive/folders/1hOzvkPkPKlojeaFSEpijkFgQ8bGFB_6q?usp=sharing"
+                                target="_blank" class="scratch-learn-btn">Pelajari Lebih Lanjut</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Example Project Section -->
+    <section class="py-5" style="background: rgba(255,255,255,0.45); border-top: 3px solid rgba(255,255,255,0.5);">
+        <div class="container text-center">
+            <h3 class="section-title">Proyek Contoh</h3>
+            <p class="text-muted mb-5">Mainkan game buatan pengembang di bawah ini dan dapatkan inspirasi untuk karyamu!</p>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-6 d-flex justify-content-center">
+                    <div class="scratch-iframe-wrapper">
+                        <iframe src="https://scratch.mit.edu/projects/305449976/embed" allowtransparency="true"
+                            width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-center">
+                    <div class="scratch-iframe-wrapper">
+                        <iframe src="https://scratch.mit.edu/projects/917273053/embed" allowtransparency="true"
+                            width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <a href="https://scratch.mit.edu/" target="_blank" class="scratch-browse-btn">Lihat Semua Game</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container">
+            <div class="row text-center">
+                <div class="col">
+                    <p class="fs-6 m-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-c-circle" viewBox="0 0 16 16">
+                            <path
+                                d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8Zm15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0ZM8.146 4.992c-1.212 0-1.927.92-1.927 2.502v1.06c0 1.571.703 2.462 1.927 2.462.979 0 1.641-.586 1.729-1.418h1.295v.093c-.1 1.448-1.354 2.467-3.03 2.467-2.091 0-3.269-1.336-3.269-3.603V7.482c0-2.261 1.201-3.638 3.27-3.638 1.681 0 2.935 1.054 3.029 2.572v.088H9.875c-.088-.879-.768-1.512-1.729-1.512Z" />
+                        </svg>
+                        <span>Web Desain & Pengembangan</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div id="google_translate_element" style="display:none;"></div>
+    <script src="translation.js"></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>
